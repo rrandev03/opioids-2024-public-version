@@ -34,6 +34,7 @@ It appends the file name reassembled_prescription_data.zip to your .gitignore fi
 After adding the line, Git will no longer track changes to reassembled_prescription_data.zip, and it will not be included in future commits.
 
 ## 3. Everytime process
-If you already have "reassembled_prescription_data.zip" on your local device:
+If you already have "reassembled_prescription_data.zip", "unfiltered_prescription_data_FL.csv", "unfiltered_prescription_data_WA.csv" on your local device:
 
 Comment out the reassembling code to aviod reassembling again. As long as the split files remain unchanged and are part of the repository, the reassembled file will remain consistent.
+Read directly form local csv files "unfiltered_prescription_data_FL.csv" and "unfiltered_prescription_data_WA.csv" to load the data.
