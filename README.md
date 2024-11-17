@@ -1,6 +1,5 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/NSWtX1gE)
 
-
 # Handling the Prescription Dataset
 ## 1. Initial split and push
 The original prescription dataset "arcos_all.zip" is to big too push to the github repo, so we split the file into smaller parts by the command line:
