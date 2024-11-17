@@ -31,5 +31,5 @@ print(all_pop_data.head())
 
 # Optional: Save to a CSV file
 all_pop_data.to_csv(
-    "../../100_data/101_raw_data/population/cdc_pop_data.csv", index=False
+    "../../100_data/102_processed_files/cdc_pop_data.csv", index=False
 )
