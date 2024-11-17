@@ -60,7 +60,7 @@ US_VitalStatistics2007_2015.shape
 # Filter for rows where State is FL or DC and control Georgia, Alabama, Mississippi, South Carolina, North Carolina , Oregon, Colorado, Montana, Idaho, Pennsylvania
 US_VitalStatistics2007_2015Filtered = US_VitalStatistics2007_2015[
     US_VitalStatistics2007_2015["State"].isin(
-        ["FL", "WA", "AL", "MS", "SC", "NC", "OR", "CO", "MT", "ID", "PA"]
+        ["FL", "WA", "AL", "MS", "SC", "NC", "OR", "CO", "MT", "ID", "PA", "GA"]
     )
 ]
 
