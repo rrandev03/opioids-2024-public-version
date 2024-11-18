@@ -26,10 +26,13 @@ all_pop_data["county_name"] = all_pop_data["County"].str.split(", ").str[0]
 all_pop_data["state_name"] = all_pop_data["County"].str.split(", ").str[1]
 all_pop_data = all_pop_data.drop(columns=["County"])
 
+# Seperating the county name from the word "County"
+all_pop_data["county_name"] = all_pop_data["county_name"].str.split(" County").str[0]
+
 # Check the result
 print(all_pop_data.head())
 
-# Optional: Save to a CSV file
+# Save to a CSV file
 all_pop_data.to_csv(
     "../../100_data/102_processed_data/cdc_pop_data.csv", index=False
 )
