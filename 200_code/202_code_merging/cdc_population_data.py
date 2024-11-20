@@ -29,10 +29,11 @@ all_pop_data = all_pop_data.drop(columns=["County"])
 # Seperating the county name from the word "County"
 all_pop_data["county_name"] = all_pop_data["county_name"].str.split(" County").str[0]
 
+# Clean data to make the County column all uppercase
+all_pop_data["county_name"] = all_pop_data["county_name"].str.upper()
+
 # Check the result
 print(all_pop_data.head())
 
 # Save to a CSV file
-all_pop_data.to_csv(
-    "../../100_data/102_processed_data/cdc_pop_data.csv", index=False
-)
+all_pop_data.to_csv("../../100_data/102_processed_data/cdc_pop_data.csv", index=False)
