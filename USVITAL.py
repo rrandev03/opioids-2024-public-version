@@ -81,13 +81,32 @@ US_VitalStatistics2007_2015Filtered = US_VitalStatistics2007_2015Filtered[
     columns_to_keep
 ]
 
-US_VitalStatistics2007_2015Filtered.isnull().sum()
-US_VitalStatistics2007_2015Filtered.isna().sum()
+# US_VitalStatistics2007_2015Filtered.isnull().sum()
+# US_VitalStatistics2007_2015Filtered.isna().sum()
 US_VitalStatistics2007_2015Filtered = (
     US_VitalStatistics2007_2015Filtered.drop_duplicates()
 )
 US_VitalStatistics2007_2015Filtered.shape
 US_VitalStatistics2007_2015Filtered.sample(20)
+
+# Filter for only drug related causes of death ! See Notebook for how to
+US_VitalStatistics2007_2015Filtered = US_VitalStatistics2007_2015Filtered[
+    US_VitalStatistics2007_2015Filtered["Drug/Alcohol Induced Cause"].isin(
+        [
+            "All other drug-induced causes",
+            "Drug poisonings (overdose) Undetermined (Y10-Y14)",
+            "Drug poisonings (overdose) Suicide (X60-X64)",
+            "Drug poisonings (overdose) Unintentional (X40-X44)",
+        ]
+    )
+]
+
+US_VitalStatistics2007_2015Filtered["Deaths"] = US_VitalStatistics2007_2015Filtered[
+    "Deaths"
+].astype(float)
+
+US_VitalStatistics2007_2015Filtered.sample(30)
+
 
 US_VitalStatistics2007_2015Filtered.to_csv(
     "US_VitalStatistics2007_2015Filtered.csv", index=False
