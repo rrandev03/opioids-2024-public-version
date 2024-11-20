@@ -1,9 +1,9 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/NSWtX1gE)
 
-<<<<<<< HEAD
+
 # Instructions
 > If you get stuck see the jupyter notebook for the step by step on how we filtered and cleaned this data ! 
-=======
+
 # Handling the Prescription Dataset
 ## 1. Initial split and push
 The original prescription dataset "arcos_all.zip" is to big too push to the github repo, so we split the file into smaller parts by the command line:
@@ -41,4 +41,4 @@ If you already have "reassembled_prescription_data.zip", "unfiltered_prescriptio
 
 Comment out the reassembling code to aviod reassembling again. As long as the split files remain unchanged and are part of the repository, the reassembled file will remain consistent.
 Read directly form local csv files "unfiltered_prescription_data_FL.csv" and "unfiltered_prescription_data_WA.csv" to load the data.
->>>>>>> cbd3afb570a493e09198f4303b94729447876e07
+
