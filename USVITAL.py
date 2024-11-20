@@ -101,6 +101,10 @@ US_VitalStatistics2007_2015Filtered = US_VitalStatistics2007_2015Filtered[
     )
 ]
 
+US_VitalStatistics2007_2015Filtered["Deaths"] = US_VitalStatistics2007_2015Filtered[
+    "Deaths"
+].astype(float)
+
 US_VitalStatistics2007_2015Filtered.sample(30)
 
 
