@@ -4,7 +4,7 @@ import pandas as pd
 
 # Load the CSV file into a DataFrame
 prescrip = pd.read_csv(
-    "/Users/jw/opioids-2024-opioids-yurj/aggregated_prescription_data_WA_2007_2015.zip"
+    "/Users/jw/opioids-2024-opioids-yurj/100_data/101_raw_data/ag_prescrip/aggregated_prescription_data_WA_2007_2015.zip"
 )
 cdc = pd.read_csv(
     "/Users/jw/opioids-2024-opioids-yurj/100_data/102_processed_data/cdc_pop_data.csv"
@@ -21,6 +21,7 @@ replacements = {"MCKEAN": "MC KEAN"}
 
 # Update 'location' column
 prescrip["BUYER_COUNTY"] = prescrip["BUYER_COUNTY"].replace(replacements)
+prescrip = prescrip[prescrip["BUYER_COUNTY"] != "BURLINGTON"]
 
 # Groupby for Prescription data
 prescrip_group = (
@@ -46,17 +47,17 @@ print(left_only["BUYER_COUNTY"].unique())
 
 ## STILL HAVE NOT RESOLVED ISSUE WITH LEFT_ONLY MERGING WITH BURLINGTON, MT
 
-# assert len(left_only) == 0
+assert len(left_only) == 0
 
 # # drop those who are right only to keep prescription data, this means that they did not
 merged_pre_cdc = merged_pre_cdc[merged_pre_cdc["_merge"] != "right_only"]
 
 # # insert assert statements here to check if the merge was successful
-# assert len(prescrip_group) == len(
-#     merged_pre_cdc
-# ), "Prescription data was not merged successfully"
+assert len(prescrip_group) == len(
+    merged_pre_cdc
+), "Prescription data was not merged successfully"
 
 # # Save the merged dataframe to a new CSV file
 merged_pre_cdc.to_csv(
-    "../../100_data/102_processed_data/cdc_wapop_data.csv", index=False
+    "/Users/jw/opioids-2024-opioids-yurj/100_data/102_processed_data/archives/cdc_wapop_data.csv", index=False
 )
