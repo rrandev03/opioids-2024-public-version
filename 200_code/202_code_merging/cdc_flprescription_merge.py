@@ -1,4 +1,4 @@
-""" Merging for just FL prescription data and cdc population data """
+""" Merging for the FL prescription data and cdc population data """
 
 import pandas as pd
 
@@ -16,8 +16,17 @@ prescrip["BUYER_COUNTY"] = prescrip["BUYER_COUNTY"].str.split("COUNTY").str[0]
 # Clean the Prescription data to make the BUYER_STATE column all uppercase
 prescrip["BUYER_COUNTY"] = prescrip["BUYER_COUNTY"].str.upper()
 
-# Clean CDC data to make the County column all uppercase
-cdc["county_name"] = cdc["county_name"].str.upper()
+# cleaning for unique cases on prescription data
+replacements = {
+    "SAINT CLAIR": "ST. CLAIR",
+    "SAINT JOHNS": "ST. JOHNS",
+    "SAINT LUCIE": "ST. LUCIE",
+    "DE SOTO": "DESOTO",
+    "DE KALB": "DEKALB",
+}
+
+# Update 'location' column
+prescrip["BUYER_COUNTY"] = prescrip["BUYER_COUNTY"].replace(replacements)
 
 # Groupby for Prescription data
 prescrip_group = (
@@ -36,17 +45,20 @@ merged_pre_cdc = pd.merge(
     indicator=True,
     validate="1:1",
 )
+
+# Check for left_only merges and determine if the merge was successful
 left_only = merged_pre_cdc[merged_pre_cdc["_merge"] == "left_only"]
 print(left_only["BUYER_COUNTY"].unique())
 
+assert len(left_only) == 0
 
 # drop those who are right only to keep prescription data, this means that they did not
-# prescription data
+merged_pre_cdc = merged_pre_cdc[merged_pre_cdc["_merge"] != "right_only"]
 
 # insert assert statements here to check if the merge was successful
-# assert len(prescrip_group) == len(merged_pre_cdc), "Prescription data was not merged successfully"
+assert len(prescrip_group) == len(
+    merged_pre_cdc
+), "Prescription data was not merged successfully"
 
-# after merging the dataframes, fill missing values with percetage of death
-
-
-# Save the merged dataframe to a new CSV file
+# Save the merged dataframe to a new CSV fil
+merged_pre_cdc.to_csv("../../100_data/102_processed_data/cdc_flpop_data.csv", index=False)
