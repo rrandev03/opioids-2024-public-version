@@ -4,7 +4,7 @@ import pandas as pd
 
 # Load the CSV file into a DataFrame
 prescrip = pd.read_csv(
-    "/Users/jw/opioids-2024-opioids-yurj/aggregated_prescription_data_FL_2007_2015.zip"
+    "/Users/jw/opioids-2024-opioids-yurj/100_data/101_raw_data/ag_prescrip/aggregated_prescription_data_FL_2007_2015.zip"
 )
 cdc = pd.read_csv(
     "/Users/jw/opioids-2024-opioids-yurj/100_data/102_processed_data/cdc_pop_data.csv"
@@ -60,5 +60,5 @@ assert len(prescrip_group) == len(
     merged_pre_cdc
 ), "Prescription data was not merged successfully"
 
-# Save the merged dataframe to a new CSV fil
-merged_pre_cdc.to_csv("../../100_data/102_processed_data/cdc_flpop_data.csv", index=False)
+# Save the merged dataframe to a new CSV file
+merged_pre_cdc.to_csv("/Users/jw/opioids-2024-opioids-yurj/100_data/102_processed_data/archives/cdc_flpop_data.csv", index=False)
