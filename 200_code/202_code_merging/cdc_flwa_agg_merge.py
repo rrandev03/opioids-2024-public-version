@@ -58,7 +58,7 @@ print(left_only["BUYER_COUNTY"].unique())
 
 assert len(left_only) == 0
 
-# drop those who are right only to keep prescription data, this means that they did not
+# drop those who are right only to keep prescription data, this means that they did not have prescriptions in that year
 merged_pre_cdc = merged_pre_cdc[merged_pre_cdc["_merge"] != "right_only"]
 
 # insert assert statements here to check if the merge was successful
@@ -66,10 +66,11 @@ assert len(prescrip_group) == len(
     merged_pre_cdc
 ), "Prescription data was not merged successfully"
 
+# Reorder the columns within the dataframe
 new_order = ["county_name", "state_name", "year", "DOSAGE_UNIT", "Dosage_Strength", "CALC_BASE_WT_IN_GM", "morph_strength", "base_weight_strength", "Population"]
 merged_pre_cdc = merged_pre_cdc[new_order]
 
 merged_pre_cdc.rename(columns={'DOSAGE_UNIT': 'dosage_unit', 'Dosage_Strength': 'dosage_strength', 'CALC_BASE_WT_IN_GM': 'base_weight_gm', "Population": "population"}, inplace=True)
 
-# Save the merged dataframe to a new CSV fil
+# Save the merged dataframe to a new CSV file
 merged_pre_cdc.to_csv("/Users/jw/opioids-2024-opioids-yurj/100_data/102_processed_data/cdc_flwa_pop_data.csv", index=False)
