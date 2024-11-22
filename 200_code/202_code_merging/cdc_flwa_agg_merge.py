@@ -4,10 +4,10 @@ import pandas as pd
 
 # Load the CSV file into a DataFrame
 prescrip = pd.read_csv(
-    """https://raw.githubusercontent.com/MIDS-at-Duke/opioids-2024-opioids-yurj/refs/heads/main/100_data/102_processed_data/fl_wa_agg_2007_2015.csv?token=GHSAT0AAAAAACWVPASRRJDPTCAY5IW2PBNMZZ63A6Q"""
+    """/Users/jw/opioids-2024-opioids-yurj/100_data/102_processed_data/fl_wa_agg_2007_2015.csv"""
 )
 cdc = pd.read_csv(
-    """https://raw.githubusercontent.com/MIDS-at-Duke/opioids-2024-opioids-yurj/refs/heads/main/100_data/102_processed_data/cdc_pop_data.csv?token=GHSAT0AAAAAACWVPASQSCK7JBZC2J2KH25EZZ63HZQ"""
+    """/Users/jw/opioids-2024-opioids-yurj/100_data/102_processed_data/cdc_pop_data.csv"""
 )
 
 # Clean the Prescription data to deliminate the BUYER_COUNTY column
@@ -32,7 +32,12 @@ prescrip["BUYER_COUNTY"] = prescrip["BUYER_COUNTY"].replace(replacements)
 # Groupby for Prescription data
 prescrip_group = (
     prescrip.groupby(["BUYER_COUNTY", "BUYER_STATE", "Year"])
-    .agg({"strength": "sum"})
+    .agg({"DOSAGE_UNIT": "sum",
+          "Dosage_Strength": "sum",
+          "CALC_BASE_WT_IN_GM": "sum",
+          "morph_strength": "sum",
+          "base_weight_strength": "sum",
+          })
     .reset_index()
 )
 
@@ -61,5 +66,10 @@ assert len(prescrip_group) == len(
     merged_pre_cdc
 ), "Prescription data was not merged successfully"
 
+new_order = ["county_name", "state_name", "year", "DOSAGE_UNIT", "Dosage_Strength", "CALC_BASE_WT_IN_GM", "morph_strength", "base_weight_strength", "Population"]
+merged_pre_cdc = merged_pre_cdc[new_order]
+
+merged_pre_cdc.rename(columns={'DOSAGE_UNIT': 'dosage_unit', 'Dosage_Strength': 'dosage_strength', 'CALC_BASE_WT_IN_GM': 'base_weight_gm', "Population": "population"}, inplace=True)
+
 # Save the merged dataframe to a new CSV fil
-merged_pre_cdc.to_csv("../../100_data/102_processed_data/cdc_flwa_pop_data.csv", index=False)
+merged_pre_cdc.to_csv("/Users/jw/opioids-2024-opioids-yurj/100_data/102_processed_data/cdc_flwa_pop_data.csv", index=False)
