@@ -58,11 +58,16 @@ print(left_only["BUYER_COUNTY"].unique())
 
 assert len(left_only) == 0
 
-# drop those who are right only to keep prescription data, this means that they did not have prescriptions in that year
-merged_pre_cdc = merged_pre_cdc[merged_pre_cdc["_merge"] != "right_only"]
+condition = merged_pre_cdc["_merge"] == "right_only"
+
+# Specify the columns to fill with 0s
+columns_to_fill = ["DOSAGE_UNIT", "Dosage_Strength", "CALC_BASE_WT_IN_GM", "morph_strength", "base_weight_strength"]
+
+# Fill the specified columns with 0s where the condition is met
+merged_pre_cdc.loc[condition, columns_to_fill] = 0
 
 # insert assert statements here to check if the merge was successful
-assert len(prescrip_group) == len(
+assert len(cdc) == len(
     merged_pre_cdc
 ), "Prescription data was not merged successfully"
 
