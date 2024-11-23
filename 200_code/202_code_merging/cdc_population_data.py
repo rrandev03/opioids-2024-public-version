@@ -32,6 +32,8 @@ all_pop_data["county_name"] = all_pop_data["county_name"].str.split(" County").s
 # Clean data to make the County column all uppercase
 all_pop_data["county_name"] = all_pop_data["county_name"].str.upper()
 
+# create a variable, total_state_pop that is a group_by year, state, county, aggregate sum of population
+
 # Check the result
 print(all_pop_data.head())
 
