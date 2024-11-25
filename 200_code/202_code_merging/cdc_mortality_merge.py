@@ -40,11 +40,11 @@ merged_mort_cdc = pd.merge(
 
 #Check county-years with deaths but no populations
 left_only = merged_mort_cdc[merged_mort_cdc["_merge"] == "left_only"]
-print(f"The number of county-year observations with death data but no population data is: {len(left_only["County"])}.")
+#print(f"The number of county-year observations with death data but no population data is: {len(left_only["County"])}.")
 
 #Check county-years with populations but no no death data
 right_only = merged_mort_cdc[merged_mort_cdc["_merge"] == "right_only"]
-print(f"The number of county-year observations with population data but no death data is: {len(right_only["county_name"])}.")
+#print(f"The number of county-year observations with population data but no death data is: {len(right_only["county_name"])}.")
 
 #Check that population data is complete for each of the 12 states and that we can use it to infer what counties are missing death data
 wa_count = 39
@@ -142,3 +142,85 @@ assert len(merged_mort_cdc_final) == 7443
 
 #Save to csv
 merged_mort_cdc_final.to_csv("../../100_data/102_processed_data/cdc_flwa_mort_data.csv")
+
+#Alternative method where counties with a population below 40000 are dropped
+merged_mort_cdc_drop = pd.merge(
+    mortality_all_grouped,
+    pop,
+    how="outer",
+    left_on=["County Code", "Year"],
+    right_on=["County Code", "year"],
+    indicator=True,
+    validate="1:1",
+)
+
+#Drop counties below 40000
+merged_mort_cdc_drop = merged_mort_cdc_drop.loc[merged_mort_cdc_drop["Population"] > 40000, :]
+assert sum(merged_mort_cdc_drop["Population"] <= 40000) == 0
+
+#Calculate death rate column
+merged_mort_cdc_drop["Death Rate"] = (
+    merged_mort_cdc_drop["Deaths"] / merged_mort_cdc_drop["Population"]
+)
+
+#Get average death rate for each state-year 
+merged_mort_cdc_drop["Avg Death Rate For State-Year"] = merged_mort_cdc_drop.groupby(
+    by=["state_name", "year"]
+)["Death Rate"].transform("mean")
+
+#Add imputed deaths column based on average death rate & population
+merged_mort_cdc_drop["Modified_Deaths"] = merged_mort_cdc_drop.apply(
+    lambda row: replace_missing(
+        row["Deaths"], row["Population"], row["Avg Death Rate For State-Year"]
+    ),
+    axis=1,
+)
+
+#Change any imputed death counts that are above 9 to be 9
+merged_mort_cdc_drop.loc[
+    (merged_mort_cdc_drop["Modified_Deaths"] >= 10)
+    & (np.isnan(merged_mort_cdc_drop["Deaths"])),
+    "Modified_Deaths",] = 9
+
+assert (
+    sum(
+        (
+            (merged_mort_cdc_drop["Modified_Deaths"] >= 10)
+            & (np.isnan(merged_mort_cdc_drop["Deaths"]))
+        )
+    )
+    == 0
+)
+
+#Prepare final dataset
+merged_mort_cdc_drop_final = merged_mort_cdc_drop[
+    [
+        "year",
+        "County Code",
+        "county_name",
+        "state_name",
+        "Modified_Deaths",
+        "Population",
+        "Avg Death Rate For State-Year",
+    ]
+]
+
+merged_mort_cdc_drop_final["Modified_Deaths"] = round(
+    merged_mort_cdc_drop_final["Modified_Deaths"]
+)
+
+assert not merged_mort_cdc_drop_final.isna().any().any()
+assert len(merged_mort_cdc_drop_final) == 3230
+
+merged_mort_cdc_drop_final = merged_mort_cdc_drop_final.rename(
+    columns={
+        "year": "Year",
+        "county_name": "County Name",
+        "state_name": "State Name",
+        "Modified_Deaths": "Overall Drug-Related Deaths",
+    }
+)
+merged_mort_cdc_drop_final = merged_mort_cdc_drop_final.reset_index(drop=True)
+
+#Save to csv
+merged_mort_cdc_drop_final.to_csv("../../100_data/102_processed_data/cdc_flwa_mort_data_below40k.csv")
