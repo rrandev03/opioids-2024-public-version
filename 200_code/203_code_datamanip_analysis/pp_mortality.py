@@ -1,0 +1,124 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import statsmodels.api as sm
+import seaborn as sns
+
+# Load the data
+mortality = pd.read_csv(r"100_data\102_processed_data\cdc_flwa_mort_data_below40k.csv")
+
+# Subset mortality data by FL & WA
+fl_mortality = mortality.loc[mortality["State Name"] == "FL", :]
+wa_mortality = mortality.loc[mortality["State Name"] == "WA", :]
+
+# Add pre vs. post policy period column to FL
+fl_mortality["Period"] = (mortality["Year"] >= 2010).astype(int)
+fl_mortality["Period"] = fl_mortality["Period"].map({0: "Pre Policy", 1: "Post Policy"})
+fl_mortality.head()
+
+# Get overdose per 1 million people column
+fl_mortality["Drug-Related Deaths per 1 Million People"] = (
+    fl_mortality["Overall Drug-Related Deaths"] / fl_mortality["Population"] * 1000000
+)
+
+fl_mortality.head()
+
+# Plot FL pre-post
+sns.set_style(
+    "whitegrid",
+    {
+        "axes.edgecolor": "black",
+        "axes.spines.right": True,
+        "axes.spines.top": True,
+        "axes.spines.bottom": True,
+        "axes.spines.left": True,
+    },
+)
+
+res = sns.lmplot(
+    data=fl_mortality,
+    x="Year",
+    y="Drug-Related Deaths per 1 Million People",
+    hue="Period",
+    scatter=False,
+    palette="bright",
+    height=6,
+    aspect=1.5,
+    legend=False,
+)
+
+# Add vertical dotted line for policy year
+plt.axvline(
+    x=2010, color="black", linestyle="dotted", linewidth=1.5, label="Policy Year"
+)
+
+# Move legend inside the plot
+plt.legend(
+    title="Policy Period",
+    loc="upper left",
+    bbox_to_anchor=(0.7, 0.8),
+    fontsize=10,
+    title_fontsize=11,
+)
+
+# Add full spines for closed box
+ax = plt.gca()
+for spine in ax.spines.values():
+    spine.set_visible(True)  # Make all spines visible
+
+plt.tick_params(axis="both", which="both", direction="in", length=0)
+plt.title("Drug-Related Deaths per 1 Million People in Florida", fontsize=14, pad=15)
+plt.xlabel("Year", fontsize=12)
+plt.ylabel("Drug-Related Deaths per 1 Million People", fontsize=12)
+plt.grid(alpha=0.4)
+plt.tight_layout()
+plt.show()
+
+# Add pre vs. post policy period column to WA
+wa_mortality["Period"] = (wa_mortality["Year"] >= 2012).astype(int)
+wa_mortality["Period"] = wa_mortality["Period"].map({0: "Pre Policy", 1: "Post Policy"})
+
+# Get overdose per capita column for WA
+wa_mortality["Drug-Related Deaths per 1 Million People"] = (
+    wa_mortality["Overall Drug-Related Deaths"] / wa_mortality["Population"] * 1000000
+)
+
+# Plot WA pre-post
+res = sns.lmplot(
+    data=wa_mortality,
+    x="Year",
+    y="Drug-Related Deaths per 1 Million People",
+    hue="Period",
+    scatter=False,
+    palette="bright",
+    height=6,
+    aspect=1.5,
+    legend=False,
+)
+
+# Add vertical dotted line for policy year
+plt.axvline(
+    x=2012, color="black", linestyle="dotted", linewidth=1.5, label="Policy Year"
+)
+
+# Move legend inside the plot
+plt.legend(
+    title="Policy Period",
+    loc="upper left",
+    bbox_to_anchor=(0.7, 0.8),
+    fontsize=10,
+    title_fontsize=11,
+)
+
+# Add full spines for closed box
+ax = plt.gca()
+for spine in ax.spines.values():
+    spine.set_visible(True)  # Make all spines visible
+
+plt.tick_params(axis="both", which="both", direction="in", length=0)
+plt.title("Drug-Related Deaths per 1 Million People in Washington", fontsize=14, pad=15)
+plt.xlabel("Year", fontsize=12)
+plt.ylabel("Drug-Related Deaths per 1 Million People", fontsize=12)
+plt.grid(alpha=0.4)
+plt.tight_layout()
+plt.show()
