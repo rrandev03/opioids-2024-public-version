@@ -16,7 +16,7 @@ prescriptions['opioid_mg_per_cap'] = prescriptions['base_weight_strength'] / pre
 # Define Florida and control states
 controls_FL = ["GA", "AL", "MS", "SC", "NC"]
 
-# Filter the DataFrame for Florida and control states
+# Filter for Florida and control states
 df_FL = prescriptions[prescriptions["state_name"].isin(["FL"] + controls_FL)]
 
 # Add Group column (Florida vs Control States)
@@ -32,7 +32,7 @@ df_FL["Years_From_Change"] = 2010 - df_FL['year']
 
 controls_WA = ["OR", "CO", "MT", "ID", "PA"]
 
-# Filter the DataFrame for Washington and control states
+# Filter for Washington and control states
 df_WA = prescriptions[prescriptions["state_name"].isin(["WA"] + controls_WA)]
 
 # Add Group column (WA vs Control States)
@@ -48,7 +48,7 @@ df_WA["Years_From_Change"] = 2012 - df_WA['year']
 
 ## Function to plot regression with CI
 def plot_regression_with_CI(
-    data, treatment_year, yvar, groupvar, title, xlabel, ylabel
+    data, treatment_year, yvar, groupvar, title, xlabel, ylabel, fig_name
 ):
     """
     Plots a Difference-in-Differences graph with consistent line styles (solid for both groups)
@@ -62,6 +62,7 @@ def plot_regression_with_CI(
     - title: Title of the plot
     - xlabel: X-axis label
     - ylabel: Y-axis label
+    - fig_name: name of png file to save the plot to
     """
     plt.figure(figsize=(12, 8))
     colors = {"Florida": "blue", "Washington": "blue", "Control States": "orange"}
@@ -118,16 +119,15 @@ def plot_regression_with_CI(
             alpha=0.2,
         )
 
-    # Add a vertical line for the treatment year
     plt.axvline(x=treatment_year, color="black", linestyle="--", label="Policy Year")
 
-    # Customize the plot
     plt.title(title, fontsize=16)
     plt.xlabel(xlabel, fontsize=12)
     plt.ylabel(ylabel, fontsize=12)
     plt.legend(title="Group", fontsize=10)
     plt.grid(alpha=0.4)
     plt.tight_layout()
+    plt.savefig(f'../../300_reports/302_figures/{fig_name}.png')
     plt.show()
 
 
@@ -140,6 +140,7 @@ plot_regression_with_CI(
     title="Difference-in-Differences Analysis of Opioid Shipments: Florida vs Control States",
     xlabel="Years From Policy Change",
     ylabel="Opioid Shipments (mg) per Capita",
+    fig_name='did_prescriptions_fl'
 )
 
 # Call the plotting function to plot WA
@@ -148,7 +149,8 @@ plot_regression_with_CI(
     treatment_year=0,
     yvar="opioid_mg_per_cap",
     groupvar="Group",
-    title="Difference-in-Differences Analysis of Opioid Shipments: Florida vs Control States",
+    title="Difference-in-Differences Analysis of Opioid Shipments: Washington vs Control States",
     xlabel="Years From Policy Change",
     ylabel="Opioid Shipments (mg) per Capita",
+    fig_name='did_prescriptions_wa'
 )
