@@ -145,6 +145,7 @@ def plot_regression_with_CI(
     plt.legend(title="Group", fontsize=10)
     plt.grid(alpha=0.4)
     plt.tight_layout()
+    plt.savefig("../../300_reports/302_figures/did_mortFL_WA.png")
     plt.show()
 
 

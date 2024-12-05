@@ -72,6 +72,7 @@ plt.xlabel("Year", fontsize=12)
 plt.ylabel("Drug-Related Deaths per 1 Million People", fontsize=12)
 plt.grid(alpha=0.4)
 plt.tight_layout()
+plt.savefig("../../300_reports/302_figures/pp_mortFL_WA.png")
 plt.show()
 
 # Add pre vs. post policy period column to WA
