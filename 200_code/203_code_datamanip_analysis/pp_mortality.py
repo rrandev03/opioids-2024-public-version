@@ -5,7 +5,7 @@ import statsmodels.api as sm
 import seaborn as sns
 
 # Load the data
-mortality = pd.read_csv(r"100_data\102_processed_data\cdc_flwa_mort_data_below40k.csv")
+mortality = pd.read_csv('../../100_data/102_processed_data/cdc_flwa_mort_data_below40k.csv')
 
 # Subset mortality data by FL & WA
 fl_mortality = mortality.loc[mortality["State Name"] == "FL", :]
@@ -72,7 +72,7 @@ plt.xlabel("Year", fontsize=12)
 plt.ylabel("Drug-Related Deaths per 1 Million People", fontsize=12)
 plt.grid(alpha=0.4)
 plt.tight_layout()
-plt.savefig(r"300_reports/302_figures/pp_mort_fl.png")
+plt.savefig('../../300_reports/302_figures/pp_mort_fl.png')
 plt.show()
 
 # Add pre vs. post policy period column to WA
@@ -122,5 +122,5 @@ plt.xlabel("Year", fontsize=12)
 plt.ylabel("Drug-Related Deaths per 1 Million People", fontsize=12)
 plt.grid(alpha=0.4)
 plt.tight_layout()
-plt.savefig(r"300_reports/302_figures/pp_mort_wa.png")
+plt.savefig('../../300_reports/302_figures/pp_mort_wa.png')
 plt.show()

@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 import statsmodels.api as sm
 
 
-df_mort = pd.read_csv(r"100_data\102_processed_data\cdc_flwa_mort_data_below40k.csv")
+df_mort = pd.read_csv('../../100_data/102_processed_data/cdc_flwa_mort_data_below40k.csv')
 
 # Creat a new column
 df_mort["mort_per_1_000_000_cap"] = (
@@ -147,7 +147,7 @@ def plot_regression_with_CI(
     plt.legend(title="Group", fontsize=10)
     plt.grid(alpha=0.4)
     plt.tight_layout()
-    plt.savefig(f"300_reports/302_figures/{fig_name}.png")
+    plt.savefig(f"../../300_reports/302_figures/{fig_name}.png")
     plt.show()
 
 
