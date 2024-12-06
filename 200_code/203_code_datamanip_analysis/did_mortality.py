@@ -1,3 +1,4 @@
+
 """ Difference in Difference Analysis on Mortality Rate """
 
 ## Import Data and preliminary treatment
@@ -173,3 +174,4 @@ plot_regression_with_CI(
     ylabel="Mortality Rate per 1,000,000 Population",
     fig_name="did_mort_wa",
 )
+
