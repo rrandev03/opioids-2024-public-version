@@ -9,7 +9,10 @@ def replace_missing(death_count, pop, avg_rate):
     else:
         return death_count
 
-mortality_all = pd.read_csv("../../100_data/102_processed_data/US_VitalStatistics2007_2015Filtered.csv")
+mortality = pd.read_csv("../../100_data/102_processed_data/US_VitalStatistics2007_2015Filtered.csv")
+mortality.head()
+
+mortality_all = mortality.loc[mortality['Drug/Alcohol Induced Cause'] == 'Drug poisonings (overdose) Unintentional (X40-X44)', :]
 mortality_all.head()
 
 pop = pd.read_csv("../../100_data/102_processed_data/cdc_pop_data.csv")
