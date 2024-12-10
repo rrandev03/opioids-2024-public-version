@@ -1,4 +1,3 @@
-
 """ Difference in Difference Analysis on Mortality Rate """
 
 ## Import Data and preliminary treatment
@@ -9,7 +8,9 @@ import matplotlib.pyplot as plt
 import statsmodels.api as sm
 
 
-df_mort = pd.read_csv('../../100_data/102_processed_data/cdc_flwa_mort_data_below40k.csv')
+df_mort = pd.read_csv(
+    "../../100_data/102_processed_data/cdc_flwa_mort_data_below40k.csv"
+)
 
 # Creat a new column
 df_mort["mort_per_1_000_000_cap"] = (
@@ -66,7 +67,7 @@ df_agg_WA["Period"] = np.where(df_agg_WA["Year"] < 2012, "Pre-2012", "Post-2012"
 
 ## Function to plot regression with CI
 def plot_regression_with_CI(
-    data, treatment_year, yvar, groupvar, title, xlabel, ylabel, fig_name
+    data, treatment_year, yvar, groupvar, title, xlabel, ylabel, fig_name, caption
 ):
     """
     Plots a Difference-in-Differences graph with consistent line styles (solid for both groups)
@@ -147,6 +148,15 @@ def plot_regression_with_CI(
     plt.legend(title="Group", fontsize=10)
     plt.grid(alpha=0.4)
     plt.tight_layout()
+    # Add caption below the graph
+    plt.figtext(
+        0,
+        -0.1,
+        caption,
+        wrap=True,
+        horizontalalignment="left",
+        fontsize=10,
+    )
     plt.savefig(f"../../300_reports/302_figures/{fig_name}.png")
     plt.show()
 
@@ -161,6 +171,7 @@ plot_regression_with_CI(
     xlabel="Year",
     ylabel="Unintentional Overdose Deaths per 1 Million",
     fig_name="did_mort_fl",
+    caption="Note: This graph compares trends in unintentional overdose deaths per 1 million people in Florida and its control states (Georgia, Alabama, Mississippi, North Carolina, and South Carolina) before and after the 2010 opioid policy implementation. The blue line represents Florida, which shows a significant decline in mortality rates post-policy. The orange line represents the control states, which demonstrate a steady or increasing trend in mortality rates. The vertical dashed line marks the policy implementation year, and shaded regions represent 95% confidence intervals.",
 )
 
 # Call the plotting function to plot WA
@@ -173,5 +184,5 @@ plot_regression_with_CI(
     xlabel="Year",
     ylabel="Unintentional Overdose Deaths per 1 Million",
     fig_name="did_mort_wa",
+    caption="Note: This graph compares trends in unintentional overdose deaths per 1 million people in Washington and its control states (Oregon, Colorado, Montana, Idaho, and Pennsylvania) before and after the 2012 opioid policy implementation. The blue line represents Washington, which shows a modest increase in mortality rates post-policy, while the orange line representing control states shows a sharper increase. The vertical dashed line marks the policy implementation year, and shaded regions represent 95% confidence intervals.",
 )
-

@@ -72,6 +72,15 @@ plt.xlabel("Year", fontsize=12)
 plt.ylabel("Unintentional Overdose Deaths per 1 Million", fontsize=12)
 plt.grid(alpha=0.4)
 plt.tight_layout()
+# Add a caption below the graph
+plt.figtext(
+    0,
+    -0.1,
+    "Note: This graph shows the trends in unintentional overdose deaths in Florida per 1 million people relative to the 2010 opioid regulation policy implementation. The pre-policy period (blue line) shows a slight increase in overdose deaths, while the post-policy period (orange line) demonstrates a steady decline. The vertical dotted line represents the year of policy implementation. Shaded regions depict 95% confidence intervals. Florida's control states for this analysis include Georgia, Alabama, Mississippi, North Carolina, and South Carolina.",
+    fontsize=10,
+    ha="left",
+    wrap=True,
+)
 plt.savefig('../../300_reports/302_figures/pp_mort_fl.png')
 plt.show()
 
@@ -122,5 +131,14 @@ plt.xlabel("Year", fontsize=12)
 plt.ylabel("Unintentional Overdose Deaths per 1 Million", fontsize=12)
 plt.grid(alpha=0.4)
 plt.tight_layout()
+# Add a caption below the graph
+plt.figtext(
+    0,
+    -0.1,
+    "Note: This graph shows the trends in unintentional overdose deaths in Washington per 1 million people relative to the 2012 prescribing guidelines. The pre-policy period (blue line) shows a gradual decline in overdose deaths, while the post-policy period (orange line) shows a slight increase. The vertical dotted line represents the year of policy implementation. Shaded regions depict 95% confidence intervals. Washington's control states for this analysis include Oregon, Colorado, Idaho, Montana, and Pennsylvania.",
+    fontsize=10,
+    ha="left",
+    wrap=True,
+)
 plt.savefig('../../300_reports/302_figures/pp_mort_wa.png')
 plt.show()
