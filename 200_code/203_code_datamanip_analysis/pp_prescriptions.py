@@ -25,7 +25,7 @@ fl_prescriptions.head()
 fl_prescriptions["Years From Policy Change"] = 2010 - fl_prescriptions["year"]
 
 # Get shipments per capita column
-fl_prescriptions["Opioid Shipments (mg) per Capita"] = (
+fl_prescriptions["Opioid Volume (mg) per Capita"] = (
     fl_prescriptions["base_weight_strength"] / fl_prescriptions["population"] * 1000
 )
 fl_prescriptions.head()
@@ -45,7 +45,7 @@ sns.set_style(
 res = sns.lmplot(
     data=fl_prescriptions,
     x="Years From Policy Change",
-    y="Opioid Shipments (mg) per Capita",
+    y="Opioid Volume (mg) per Capita",
     hue="Period",
     scatter=False,
     palette="bright",
@@ -74,9 +74,9 @@ for spine in ax.spines.values():
     spine.set_visible(True)  # Make all spines visible
 
 plt.tick_params(axis="both", which="both", direction="in", length=0)
-plt.title("Opioid Shipments per Capita in Florida", fontsize=14, pad=15)
+plt.title("Opioid Volume per Capita in Florida", fontsize=14, pad=15)
 plt.xlabel("Years From Policy Change", fontsize=12)
-plt.ylabel("Opioid Shipments (mg) per Capita", fontsize=12)
+plt.ylabel("Morphine Equivalents per Capita (mg)", fontsize=12)
 plt.grid(alpha=0.4)
 plt.tight_layout()
 plt.savefig('../../300_reports/302_figures/pp_prescriptions_fl.png')
@@ -94,7 +94,7 @@ wa_prescriptions.head()
 wa_prescriptions["Years From Policy Change"] = 2012 - wa_prescriptions["year"]
 
 # Add overdose per capita column
-wa_prescriptions["Opioid Shipments (mg) per Capita"] = (
+wa_prescriptions["Opioid Volume (mg) per Capita"] = (
     wa_prescriptions["base_weight_strength"] / wa_prescriptions["population"] * 1000
 )
 wa_prescriptions.head()
@@ -103,7 +103,7 @@ wa_prescriptions.head()
 sns.lmplot(
     data=wa_prescriptions,
     x="Years From Policy Change",
-    y="Opioid Shipments (mg) per Capita",
+    y="Opioid Volume (mg) per Capita",
     hue="Period",
     scatter=False,
     palette="bright",
@@ -132,9 +132,9 @@ for spine in ax.spines.values():
     spine.set_visible(True)  # Make all spines visible
 
 plt.tick_params(axis="both", which="both", direction="in", length=0)
-plt.title("Opioid Shipments per Capita in Washington", fontsize=14, pad=15)
+plt.title("Opioid Volume per Capita in Washington", fontsize=14, pad=15)
 plt.xlabel("Years From Policy Change", fontsize=12)
-plt.ylabel("Opioid Shipments (mg) per Capita", fontsize=12)
+plt.ylabel("Morphine Equivalents per Capita (mg)", fontsize=12)
 plt.grid(alpha=0.4)
 plt.tight_layout()
 plt.savefig('../../300_reports/302_figures/pp_prescriptions_wa.png')

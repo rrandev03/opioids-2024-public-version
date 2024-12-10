@@ -137,9 +137,9 @@ plot_regression_with_CI(
     treatment_year=0,
     yvar="opioid_mg_per_cap",
     groupvar="Group",
-    title="Difference-in-Differences Analysis of Opioid Shipments: Florida vs Control States",
+    title="Difference-in-Differences Analysis of Opioid Volume: Florida vs Control States",
     xlabel="Years From Policy Change",
-    ylabel="Opioid Shipments (mg) per Capita",
+    ylabel="Morphine Equivalents per Capita (mg)",
     fig_name='did_prescriptions_fl'
 )
 
@@ -149,8 +149,8 @@ plot_regression_with_CI(
     treatment_year=0,
     yvar="opioid_mg_per_cap",
     groupvar="Group",
-    title="Difference-in-Differences Analysis of Opioid Shipments: Washington vs Control States",
+    title="Difference-in-Differences Analysis of Opioid Volume: Washington vs Control States",
     xlabel="Years From Policy Change",
-    ylabel="Opioid Shipments (mg) per Capita",
+    ylabel="Morphine Equivalents per Capita (mg)",
     fig_name='did_prescriptions_wa'
 )
