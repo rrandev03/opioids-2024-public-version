@@ -13,7 +13,7 @@ df_mort = pd.read_csv('../../100_data/102_processed_data/cdc_flwa_mort_data_belo
 
 # Creat a new column
 df_mort["mort_per_1_000_000_cap"] = (
-    df_mort["Overall Drug-Related Deaths"] / df_mort["Population"] * 1_000_000
+    df_mort["Unintentional Overdose Deaths"] / df_mort["Population"] * 1_000_000
 )
 
 
@@ -159,7 +159,7 @@ plot_regression_with_CI(
     groupvar="Group",
     title="Difference-in-Differences Analysis of Mortality Rate: Florida vs Control States",
     xlabel="Year",
-    ylabel="Mortality Rate per 1,000,000 Population",
+    ylabel="Unintentional Overdose Deaths per 1 Million",
     fig_name="did_mort_fl",
 )
 
@@ -171,7 +171,7 @@ plot_regression_with_CI(
     groupvar="Group",
     title="Difference-in-Differences Analysis of Mortality Rate: Washington vs Control States",
     xlabel="Year",
-    ylabel="Mortality Rate per 1,000,000 Population",
+    ylabel="Unintentional Overdose Deaths per 1 Million",
     fig_name="did_mort_wa",
 )
 

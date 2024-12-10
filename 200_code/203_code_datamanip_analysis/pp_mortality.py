@@ -17,8 +17,8 @@ fl_mortality["Period"] = fl_mortality["Period"].map({0: "Pre Policy", 1: "Post P
 fl_mortality.head()
 
 # Get overdose per 1 million people column
-fl_mortality["Drug-Related Deaths per 1 Million People"] = (
-    fl_mortality["Overall Drug-Related Deaths"] / fl_mortality["Population"] * 1000000
+fl_mortality["Unintentional Overdose Deaths per 1 Million"] = (
+    fl_mortality["Unintentional Overdose Deaths"] / fl_mortality["Population"] * 1000000
 )
 
 fl_mortality.head()
@@ -38,7 +38,7 @@ sns.set_style(
 res = sns.lmplot(
     data=fl_mortality,
     x="Year",
-    y="Drug-Related Deaths per 1 Million People",
+    y="Unintentional Overdose Deaths per 1 Million",
     hue="Period",
     scatter=False,
     palette="bright",
@@ -67,9 +67,9 @@ for spine in ax.spines.values():
     spine.set_visible(True)  # Make all spines visible
 
 plt.tick_params(axis="both", which="both", direction="in", length=0)
-plt.title("Drug-Related Deaths per 1 Million People in Florida", fontsize=14, pad=15)
+plt.title("Unintentional Overdose Deaths per 1 Million People in Florida", fontsize=14, pad=15)
 plt.xlabel("Year", fontsize=12)
-plt.ylabel("Drug-Related Deaths per 1 Million People", fontsize=12)
+plt.ylabel("Unintentional Overdose Deaths per 1 Million", fontsize=12)
 plt.grid(alpha=0.4)
 plt.tight_layout()
 plt.savefig('../../300_reports/302_figures/pp_mort_fl.png')
@@ -80,15 +80,15 @@ wa_mortality["Period"] = (wa_mortality["Year"] >= 2012).astype(int)
 wa_mortality["Period"] = wa_mortality["Period"].map({0: "Pre Policy", 1: "Post Policy"})
 
 # Get overdose per capita column for WA
-wa_mortality["Drug-Related Deaths per 1 Million People"] = (
-    wa_mortality["Overall Drug-Related Deaths"] / wa_mortality["Population"] * 1000000
+wa_mortality["Unintentional Overdose Deaths per 1 Million"] = (
+    wa_mortality["Unintentional Overdose Deaths"] / wa_mortality["Population"] * 1000000
 )
 
 # Plot WA pre-post
 res = sns.lmplot(
     data=wa_mortality,
     x="Year",
-    y="Drug-Related Deaths per 1 Million People",
+    y="Unintentional Overdose Deaths per 1 Million",
     hue="Period",
     scatter=False,
     palette="bright",
@@ -117,9 +117,9 @@ for spine in ax.spines.values():
     spine.set_visible(True)  # Make all spines visible
 
 plt.tick_params(axis="both", which="both", direction="in", length=0)
-plt.title("Drug-Related Deaths per 1 Million People in Washington", fontsize=14, pad=15)
+plt.title("Unintentional Overdose Deaths per 1 Million People in Washington", fontsize=14, pad=15)
 plt.xlabel("Year", fontsize=12)
-plt.ylabel("Drug-Related Deaths per 1 Million People", fontsize=12)
+plt.ylabel("Unintentional Overdose Deaths per 1 Million", fontsize=12)
 plt.grid(alpha=0.4)
 plt.tight_layout()
 plt.savefig('../../300_reports/302_figures/pp_mort_wa.png')

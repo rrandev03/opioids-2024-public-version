@@ -12,6 +12,7 @@ def replace_missing(death_count, pop, avg_rate):
 mortality = pd.read_csv("../../100_data/102_processed_data/US_VitalStatistics2007_2015Filtered.csv")
 mortality.head()
 
+#Filter for only overdose deaths
 mortality_all = mortality.loc[mortality['Drug/Alcohol Induced Cause'] == 'Drug poisonings (overdose) Unintentional (X40-X44)', :]
 mortality_all.head()
 
@@ -43,11 +44,11 @@ merged_mort_cdc = pd.merge(
 
 #Check county-years with deaths but no populations
 left_only = merged_mort_cdc[merged_mort_cdc["_merge"] == "left_only"]
-#print(f"The number of county-year observations with death data but no population data is: {len(left_only["County"])}.")
+print(f"The number of county-year observations with death data but no population data is: {len(left_only["County"])}.")
 
 #Check county-years with populations but no no death data
 right_only = merged_mort_cdc[merged_mort_cdc["_merge"] == "right_only"]
-#print(f"The number of county-year observations with population data but no death data is: {len(right_only["county_name"])}.")
+print(f"The number of county-year observations with population data but no death data is: {len(right_only["county_name"])}.")
 
 #Check that population data is complete for each of the 12 states and that we can use it to infer what counties are missing death data
 wa_count = 39
@@ -112,6 +113,15 @@ assert (
     == 0
 )
 
+#Drop MT-2011 observations (should be 56 counties)
+merged_mort_cdc = merged_mort_cdc.loc[
+    ~(
+        (merged_mort_cdc["state_name"] == "MT")
+        & (merged_mort_cdc["year"] == 2011)
+    ),
+    :,
+]
+
 #Prepare final dataset
 merged_mort_cdc_final = merged_mort_cdc[
     [
@@ -134,14 +144,14 @@ merged_mort_cdc_final = merged_mort_cdc_final.rename(
         "year": "Year",
         "county_name": "County Name",
         "state_name": "State Name",
-        "Modified_Deaths": "Drug-Related Deaths",
+        "Modified_Deaths": "Unintentional Overdose Deaths",
         "avg_rate_state": "Average Death Rate for State-Year",
     }
 )
 
 #Check to make sure there are no missing values in any columns and that the length of the final dataset is as expected 
 assert not merged_mort_cdc_final.isna().any().any()
-assert len(merged_mort_cdc_final) == 7443
+assert len(merged_mort_cdc_final) == 7387
 
 #Save to csv
 merged_mort_cdc_final.to_csv("../../100_data/102_processed_data/cdc_flwa_mort_data.csv")
@@ -195,6 +205,18 @@ assert (
     == 0
 )
 
+#Drop MT-2011 observations (should be 7 counties)
+merged_mort_cdc_drop = merged_mort_cdc_drop.loc[
+    ~(
+        (merged_mort_cdc_drop["state_name"] == "MT")
+        & (merged_mort_cdc_drop["year"] == 2011)
+    ),
+    :,
+]
+
+#Check length of dataset
+assert len(merged_mort_cdc_drop) == 3223
+
 #Prepare final dataset
 merged_mort_cdc_drop_final = merged_mort_cdc_drop[
     [
@@ -212,15 +234,15 @@ merged_mort_cdc_drop_final["Modified_Deaths"] = round(
     merged_mort_cdc_drop_final["Modified_Deaths"]
 )
 
+#Check to make sure all values are filled in
 assert not merged_mort_cdc_drop_final.isna().any().any()
-assert len(merged_mort_cdc_drop_final) == 3230
 
 merged_mort_cdc_drop_final = merged_mort_cdc_drop_final.rename(
     columns={
         "year": "Year",
         "county_name": "County Name",
         "state_name": "State Name",
-        "Modified_Deaths": "Overall Drug-Related Deaths",
+        "Modified_Deaths": "Unintentional Overdose Deaths",
     }
 )
 merged_mort_cdc_drop_final = merged_mort_cdc_drop_final.reset_index(drop=True)
