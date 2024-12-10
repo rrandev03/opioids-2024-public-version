@@ -89,7 +89,7 @@ plt.figtext(
     ha="left",
     wrap=True,
 )
-plt.savefig("../../300_reports/302_figures/pp_prescriptions_fl.png")
+plt.savefig("../../300_reports/302_figures/pp_prescriptions_fl.png", bbox_inches='tight')
 plt.show()
 
 
@@ -154,5 +154,5 @@ plt.figtext(
     ha="left",
     wrap=True,
 )
-plt.savefig("../../300_reports/302_figures/pp_prescriptions_wa.png")
+plt.savefig("../../300_reports/302_figures/pp_prescriptions_wa.png", bbox_inches='tight')
 plt.show()

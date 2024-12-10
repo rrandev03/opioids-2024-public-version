@@ -136,7 +136,7 @@ def plot_regression_with_CI(
         horizontalalignment="left",
         fontsize=10,
     )
-    plt.savefig(f'../../300_reports/302_figures/{fig_name}.png')
+    plt.savefig(f'../../300_reports/302_figures/{fig_name}.png', bbox_inches='tight')
     plt.show()
 
 

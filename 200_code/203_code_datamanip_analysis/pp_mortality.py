@@ -81,7 +81,7 @@ plt.figtext(
     ha="left",
     wrap=True,
 )
-plt.savefig('../../300_reports/302_figures/pp_mort_fl.png')
+plt.savefig('../../300_reports/302_figures/pp_mort_fl.png', bbox_inches='tight')
 plt.show()
 
 # Add pre vs. post policy period column to WA
@@ -140,5 +140,5 @@ plt.figtext(
     ha="left",
     wrap=True,
 )
-plt.savefig('../../300_reports/302_figures/pp_mort_wa.png')
+plt.savefig('../../300_reports/302_figures/pp_mort_wa.png', bbox_inches='tight')
 plt.show()
