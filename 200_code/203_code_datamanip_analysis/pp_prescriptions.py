@@ -22,7 +22,7 @@ fl_prescriptions["Period"] = fl_prescriptions["Period"].map(
 fl_prescriptions.head()
 
 # Years from change
-fl_prescriptions["Years From Policy Change"] = 2010 - fl_prescriptions["year"]
+fl_prescriptions["Years From Policy Change"] = fl_prescriptions["year"] - 2010
 
 # Get shipments per capita column
 fl_prescriptions["Opioid Volume (mg) per Capita"] = (
@@ -41,6 +41,9 @@ sns.set_style(
     },
 )
 
+# Define explicit color mapping
+palette = {"Pre Policy": "blue", "Post Policy": "orange"}
+
 # Plot FL pre-post
 res = sns.lmplot(
     data=fl_prescriptions,
@@ -48,7 +51,7 @@ res = sns.lmplot(
     y="Opioid Volume (mg) per Capita",
     hue="Period",
     scatter=False,
-    palette="bright",
+    palette=palette,
     height=6,
     aspect=1.5,
     legend=False,
@@ -91,7 +94,7 @@ wa_prescriptions["Period"] = wa_prescriptions["Period"].map(
 wa_prescriptions.head()
 
 # Years from change
-wa_prescriptions["Years From Policy Change"] = 2012 - wa_prescriptions["year"]
+wa_prescriptions["Years From Policy Change"] = wa_prescriptions["year"] - 2012
 
 # Add overdose per capita column
 wa_prescriptions["Opioid Volume (mg) per Capita"] = (
