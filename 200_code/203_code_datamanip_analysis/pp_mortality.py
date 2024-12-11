@@ -35,9 +35,12 @@ sns.set_style(
     },
 )
 
+# Years from change
+fl_mortality["Years From Policy Change"] = fl_mortality["Year"] - 2010
+
 res = sns.lmplot(
     data=fl_mortality,
-    x="Year",
+    x="Years From Policy Change",
     y="Unintentional Overdose Deaths per 1 Million",
     hue="Period",
     scatter=False,
@@ -51,6 +54,9 @@ res = sns.lmplot(
 plt.axvline(
     x=2010, color="black", linestyle="dotted", linewidth=1.5, label="Policy Year"
 )
+
+# Set x-axis limits explicitly
+plt.xlim(-3, 5)
 
 # Move legend inside the plot
 plt.legend(
@@ -68,7 +74,7 @@ for spine in ax.spines.values():
 
 plt.tick_params(axis="both", which="both", direction="in", length=0)
 plt.title("Unintentional Overdose Deaths per 1 Million People in Florida", fontsize=14, pad=15)
-plt.xlabel("Year", fontsize=12)
+plt.xlabel("Years From Policy Change", fontsize=12)
 plt.ylabel("Unintentional Overdose Deaths per 1 Million", fontsize=12)
 plt.grid(alpha=0.4)
 plt.tight_layout()
@@ -76,7 +82,7 @@ plt.tight_layout()
 plt.figtext(
     0,
     -0.1,
-    "Note: This graph shows the trends in unintentional overdose deaths in Florida per 1 million people relative to the 2010 opioid regulation policy implementation. The pre-policy period (blue line) shows a slight increase in overdose deaths, while the post-policy period (orange line) demonstrates a steady decline. The vertical dotted line represents the year of policy implementation. Shaded regions depict 95% confidence intervals. Florida's control states for this analysis include Georgia, Alabama, Mississippi, North Carolina, and South Carolina.",
+    "Note: This graph shows the trends in unintentional overdose deaths in Florida per 1 million people relative to the 2010 opioid regulation policy implementation. The pre-policy period (blue line) shows a slight increase in overdose deaths, while the post-policy period (orange line) demonstrates a steady decline. The vertical dotted line represents the year of policy implementation. Shaded regions depict 95% confidence intervals.",
     fontsize=10,
     ha="left",
     wrap=True,
@@ -93,10 +99,13 @@ wa_mortality["Unintentional Overdose Deaths per 1 Million"] = (
     wa_mortality["Unintentional Overdose Deaths"] / wa_mortality["Population"] * 1000000
 )
 
+# Years from change
+wa_mortality["Years From Policy Change"] = wa_mortality["Year"] - 2012
+
 # Plot WA pre-post
 res = sns.lmplot(
     data=wa_mortality,
-    x="Year",
+    x="Years From Policy Change",
     y="Unintentional Overdose Deaths per 1 Million",
     hue="Period",
     scatter=False,
@@ -110,6 +119,9 @@ res = sns.lmplot(
 plt.axvline(
     x=2012, color="black", linestyle="dotted", linewidth=1.5, label="Policy Year"
 )
+
+# Set x-axis limits explicitly
+plt.xlim(-5, 3)
 
 # Move legend inside the plot
 plt.legend(
@@ -127,7 +139,7 @@ for spine in ax.spines.values():
 
 plt.tick_params(axis="both", which="both", direction="in", length=0)
 plt.title("Unintentional Overdose Deaths per 1 Million People in Washington", fontsize=14, pad=15)
-plt.xlabel("Year", fontsize=12)
+plt.xlabel("Years From Policy Change", fontsize=12)
 plt.ylabel("Unintentional Overdose Deaths per 1 Million", fontsize=12)
 plt.grid(alpha=0.4)
 plt.tight_layout()
@@ -135,7 +147,7 @@ plt.tight_layout()
 plt.figtext(
     0,
     -0.1,
-    "Note: This graph shows the trends in unintentional overdose deaths in Washington per 1 million people relative to the 2012 prescribing guidelines. The pre-policy period (blue line) shows a gradual decline in overdose deaths, while the post-policy period (orange line) shows a slight increase. The vertical dotted line represents the year of policy implementation. Shaded regions depict 95% confidence intervals. Washington's control states for this analysis include Oregon, Colorado, Idaho, Montana, and Pennsylvania.",
+    "Note: This graph shows the trends in unintentional overdose deaths in Washington per 1 million people relative to the 2012 prescribing guidelines. The pre-policy period (blue line) shows a gradual decline in overdose deaths, while the post-policy period (orange line) shows a slight increase. The vertical dotted line represents the year of policy implementation. Shaded regions depict 95% confidence intervals.",
     fontsize=10,
     ha="left",
     wrap=True,

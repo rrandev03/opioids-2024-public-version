@@ -64,10 +64,16 @@ df_agg_WA["Group"] = np.where(
 # Add Period column (Pre-2012 vs Post-2012)
 df_agg_WA["Period"] = np.where(df_agg_WA["Year"] < 2012, "Pre-2012", "Post-2012")
 
+# Add Years From Policy Change for Florida
+df_agg_FL["Years From Policy Change"] = df_agg_FL["Year"] - 2010
+
+# Add Years From Policy Change for Washington
+df_agg_WA["Years From Policy Change"] = df_agg_WA["Year"] - 2012
+
 
 ## Function to plot regression with CI
 def plot_regression_with_CI(
-    data, treatment_year, yvar, groupvar, title, xlabel, ylabel, fig_name, caption
+    data, treatment_year, yvar, groupvar, title, xlabel, ylabel, fig_name, caption, xlim
 ):
     """
     Plots a Difference-in-Differences graph with consistent line styles (solid for both groups)
@@ -90,11 +96,11 @@ def plot_regression_with_CI(
         subset = data[data[groupvar] == group]
 
         # Pre-treatment regression
-        pre_treatment = subset[subset["Year"] < treatment_year]
+        pre_treatment = subset[subset["Years From Policy Change"] < 0]
         pre_model = sm.OLS(
-            pre_treatment[yvar], sm.add_constant(pre_treatment["Year"])
+            pre_treatment[yvar], sm.add_constant(pre_treatment["Years From Policy Change"])
         ).fit()
-        pre_years = pre_treatment["Year"]
+        pre_years = pre_treatment["Years From Policy Change"]
         pre_pred = pre_model.get_prediction(sm.add_constant(pre_years)).summary_frame()
         plt.plot(
             pre_years,
@@ -115,11 +121,11 @@ def plot_regression_with_CI(
         )
 
         # Post-treatment regression
-        post_treatment = subset[subset["Year"] >= treatment_year]
+        post_treatment = subset[subset["Years From Policy Change"] >= 0]
         post_model = sm.OLS(
-            post_treatment[yvar], sm.add_constant(post_treatment["Year"])
+            post_treatment[yvar], sm.add_constant(post_treatment["Years From Policy Change"])
         ).fit()
-        post_years = post_treatment["Year"]
+        post_years = post_treatment["Years From Policy Change"]
         post_pred = post_model.get_prediction(
             sm.add_constant(post_years)
         ).summary_frame()
@@ -145,6 +151,8 @@ def plot_regression_with_CI(
     plt.title(title, fontsize=16)
     plt.xlabel(xlabel, fontsize=12)
     plt.ylabel(ylabel, fontsize=12)
+    # Set x-axis limits explicitly
+    plt.xlim(xlim)
     plt.legend(title="Group", fontsize=10)
     plt.grid(alpha=0.4)
     plt.tight_layout()
@@ -164,25 +172,27 @@ def plot_regression_with_CI(
 # Call the plotting function to plot FL
 plot_regression_with_CI(
     data=df_agg_FL,
-    treatment_year=2010,
+    treatment_year=0,
     yvar="mort_per_1_000_000_cap",
     groupvar="Group",
     title="Difference-in-Differences Analysis of Mortality Rate: Florida vs Control States",
-    xlabel="Year",
+    xlabel="Years From Policy Change",
     ylabel="Unintentional Overdose Deaths per 1 Million",
     fig_name="did_mort_fl",
     caption="Note: This graph compares trends in unintentional overdose deaths per 1 million people in Florida and its control states (Georgia, Alabama, Mississippi, North Carolina, and South Carolina) before and after the 2010 opioid policy implementation. The blue line represents Florida, which shows a significant decline in mortality rates post-policy. The orange line represents the control states, which demonstrate a steady or increasing trend in mortality rates. The vertical dashed line marks the policy implementation year, and shaded regions represent 95% confidence intervals.",
+    xlim = (-3,5)
 )
 
 # Call the plotting function to plot WA
 plot_regression_with_CI(
     data=df_agg_WA,
-    treatment_year=2012,
+    treatment_year=0,
     yvar="mort_per_1_000_000_cap",
     groupvar="Group",
     title="Difference-in-Differences Analysis of Mortality Rate: Washington vs Control States",
-    xlabel="Year",
+    xlabel="Years From Policy Change",
     ylabel="Unintentional Overdose Deaths per 1 Million",
     fig_name="did_mort_wa",
     caption="Note: This graph compares trends in unintentional overdose deaths per 1 million people in Washington and its control states (Oregon, Colorado, Montana, Idaho, and Pennsylvania) before and after the 2012 opioid policy implementation. The blue line represents Washington, which shows a modest increase in mortality rates post-policy, while the orange line representing control states shows a sharper increase. The vertical dashed line marks the policy implementation year, and shaded regions represent 95% confidence intervals.",
+    xlim = (-5,3)
 )
