@@ -52,7 +52,7 @@ res = sns.lmplot(
 
 # Add vertical dotted line for policy year
 plt.axvline(
-    x=2010, color="black", linestyle="dotted", linewidth=1.5, label="Policy Year"
+    x=0, color="black", linestyle="dotted", linewidth=1.5, label="Policy Year"
 )
 
 # Set x-axis limits explicitly
@@ -117,7 +117,7 @@ res = sns.lmplot(
 
 # Add vertical dotted line for policy year
 plt.axvline(
-    x=2012, color="black", linestyle="dotted", linewidth=1.5, label="Policy Year"
+    x=0, color="black", linestyle="dotted", linewidth=1.5, label="Policy Year"
 )
 
 # Set x-axis limits explicitly
