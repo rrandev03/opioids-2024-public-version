@@ -22,7 +22,7 @@ fl_prescriptions["Period"] = fl_prescriptions["Period"].map(
 fl_prescriptions.head()
 
 # Years from change
-fl_prescriptions["Years From Policy Change"] = 2010 - fl_prescriptions["year"]
+fl_prescriptions["Years From Policy Change"] = fl_prescriptions["year"] - 2010
 
 # Get shipments per capita column
 fl_prescriptions["Opioid Volume (mg) per Capita"] = (
@@ -41,6 +41,9 @@ sns.set_style(
     },
 )
 
+# Define explicit color mapping
+palette = {"Pre Policy": "blue", "Post Policy": "orange"}
+
 # Plot FL pre-post
 res = sns.lmplot(
     data=fl_prescriptions,
@@ -48,16 +51,14 @@ res = sns.lmplot(
     y="Opioid Volume (mg) per Capita",
     hue="Period",
     scatter=False,
-    palette="bright",
+    palette=palette,
     height=6,
     aspect=1.5,
     legend=False,
 )
 
 # Add vertical dotted line for policy year
-plt.axvline(
-    x=0, color="black", linestyle="dotted", linewidth=1.5, label="Policy Year"
-)
+plt.axvline(x=0, color="black", linestyle="dotted", linewidth=1.5, label="Policy Year")
 
 # Move legend inside the plot
 plt.legend(
@@ -79,7 +80,16 @@ plt.xlabel("Years From Policy Change", fontsize=12)
 plt.ylabel("Morphine Equivalents per Capita (mg)", fontsize=12)
 plt.grid(alpha=0.4)
 plt.tight_layout()
-plt.savefig('../../300_reports/302_figures/pp_prescriptions_fl.png')
+# Add a caption below the graph
+plt.figtext(
+    0,
+    -0.1,
+    "Note: This graph illustrates trends in opioid shipments in Florida, measured in morphine milligram equivalents per capita, relative to the 2010 policy implementation. The pre-policy period (blue line) shows a steady increase in opioid volume, while the post-policy period (orange line) demonstrates a significant decline. The vertical dotted line represents the year of policy implementation. Shaded regions depict 95% confidence intervals.",
+    fontsize=10,
+    ha="left",
+    wrap=True,
+)
+plt.savefig("../../300_reports/302_figures/pp_prescriptions_fl.png", bbox_inches='tight')
 plt.show()
 
 
@@ -91,7 +101,7 @@ wa_prescriptions["Period"] = wa_prescriptions["Period"].map(
 wa_prescriptions.head()
 
 # Years from change
-wa_prescriptions["Years From Policy Change"] = 2012 - wa_prescriptions["year"]
+wa_prescriptions["Years From Policy Change"] = wa_prescriptions["year"] - 2012
 
 # Add overdose per capita column
 wa_prescriptions["Opioid Volume (mg) per Capita"] = (
@@ -113,9 +123,7 @@ sns.lmplot(
 )
 
 # Add vertical dotted line for policy year
-plt.axvline(
-    x=0, color="black", linestyle="dotted", linewidth=1.5, label="Policy Year"
-)
+plt.axvline(x=0, color="black", linestyle="dotted", linewidth=1.5, label="Policy Year")
 
 # Move legend inside the plot
 plt.legend(
@@ -137,5 +145,14 @@ plt.xlabel("Years From Policy Change", fontsize=12)
 plt.ylabel("Morphine Equivalents per Capita (mg)", fontsize=12)
 plt.grid(alpha=0.4)
 plt.tight_layout()
-plt.savefig('../../300_reports/302_figures/pp_prescriptions_wa.png')
+# Add a caption below the graph
+plt.figtext(
+    0,
+    -0.1,
+    "Note: This graph illustrates trends in opioid shipments in Washington, measured in morphine milligram equivalents per capita, relative to the 2012 policy implementation. The pre-policy period (blue line) shows a gradual increase in opioid volume, while the post-policy period (orange line) indicates a decline. The vertical dotted line represents the year of policy implementation. Shaded regions depict 95% confidence intervals.",
+    fontsize=10,
+    ha="left",
+    wrap=True,
+)
+plt.savefig("../../300_reports/302_figures/pp_prescriptions_wa.png", bbox_inches='tight')
 plt.show()

@@ -48,7 +48,7 @@ df_WA["Years_From_Change"] = 2012 - df_WA['year']
 
 ## Function to plot regression with CI
 def plot_regression_with_CI(
-    data, treatment_year, yvar, groupvar, title, xlabel, ylabel, fig_name
+    data, treatment_year, yvar, groupvar, title, xlabel, ylabel, fig_name, caption
 ):
     """
     Plots a Difference-in-Differences graph with consistent line styles (solid for both groups)
@@ -127,7 +127,16 @@ def plot_regression_with_CI(
     plt.legend(title="Group", fontsize=10)
     plt.grid(alpha=0.4)
     plt.tight_layout()
-    plt.savefig(f'../../300_reports/302_figures/{fig_name}.png')
+    # Add caption below the graph
+    plt.figtext(
+        0,
+        -0.1,
+        caption,
+        wrap=True,
+        horizontalalignment="left",
+        fontsize=10,
+    )
+    plt.savefig(f'../../300_reports/302_figures/{fig_name}.png', bbox_inches='tight')
     plt.show()
 
 
@@ -140,7 +149,8 @@ plot_regression_with_CI(
     title="Difference-in-Differences Analysis of Opioid Volume: Florida vs Control States",
     xlabel="Years From Policy Change",
     ylabel="Morphine Equivalents per Capita (mg)",
-    fig_name='did_prescriptions_fl'
+    fig_name='did_prescriptions_fl',
+    caption="Note: This graph compares trends in opioid shipments (measured in morphine milligram equivalents per capita) in Florida and its control states (Georgia, Alabama, Mississippi, North Carolina, and South Carolina) relative to the 2010 policy implementation. Florida (blue line) experienced a sharp decline in opioid shipments post-policy, while control states (orange line) showed only a slight decline. The vertical dashed line represents the year of policy implementation, and shaded regions represent 95% confidence intervals."
 )
 
 # Call the plotting function to plot WA
@@ -152,5 +162,6 @@ plot_regression_with_CI(
     title="Difference-in-Differences Analysis of Opioid Volume: Washington vs Control States",
     xlabel="Years From Policy Change",
     ylabel="Morphine Equivalents per Capita (mg)",
-    fig_name='did_prescriptions_wa'
+    fig_name='did_prescriptions_wa',
+    caption="Note: This graph compares trends in opioid shipments (measured in morphine milligram equivalents per capita) in Washington and its control states (Oregon, Colorado, Idaho, Montana, and Pennsylvania) relative to the 2012 policy implementation. Washington (blue line) experienced a steeper post-policy decline compared to its control states (orange line), suggesting a potential impact of the policy. The vertical dashed line represents the year of policy implementation, and shaded regions represent 95% confidence intervals."
 )
