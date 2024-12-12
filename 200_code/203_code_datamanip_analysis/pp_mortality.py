@@ -82,7 +82,7 @@ plt.tight_layout()
 plt.figtext(
     0,
     -0.1,
-    "Note: This graph shows the trends in unintentional overdose deaths in Florida per 1 million people relative to the 2010 opioid regulation policy implementation. The pre-policy period (blue line) shows a slight increase in overdose deaths, while the post-policy period (orange line) demonstrates a steady decline. The vertical dotted line represents the year of policy implementation. Shaded regions depict 95% confidence intervals.",
+    "FIGURE A: This graph shows the trends in unintentional overdose deaths in Florida per 1 million people relative to the 2010 opioid regulation policy implementation. The pre-policy period (blue line) shows a slight increase in overdose deaths, while the post-policy period (orange line) demonstrates a steady decline. The vertical dotted line represents the year of policy implementation. Shaded regions depict 95% confidence intervals.",
     fontsize=10,
     ha="left",
     wrap=True,
@@ -147,7 +147,7 @@ plt.tight_layout()
 plt.figtext(
     0,
     -0.1,
-    "Note: This graph shows the trends in unintentional overdose deaths in Washington per 1 million people relative to the 2012 prescribing guidelines. The pre-policy period (blue line) shows a gradual decline in overdose deaths, while the post-policy period (orange line) shows a slight increase. The vertical dotted line represents the year of policy implementation. Shaded regions depict 95% confidence intervals.",
+    "FIGURE E: This graph shows the trends in unintentional overdose deaths in Washington per 1 million people relative to the 2012 prescribing guidelines. The pre-policy period (blue line) shows a gradual decline in overdose deaths, while the post-policy period (orange line) shows a slight increase. The vertical dotted line represents the year of policy implementation. Shaded regions depict 95% confidence intervals.",
     fontsize=10,
     ha="left",
     wrap=True,

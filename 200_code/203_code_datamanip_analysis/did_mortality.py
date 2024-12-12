@@ -97,6 +97,7 @@ def plot_regression_with_CI(
 
         # Pre-treatment regression
         pre_treatment = subset[subset["Years From Policy Change"] < 0]
+        pre_treatment = pre_treatment.sort_values(by='Years From Policy Change')
         pre_model = sm.OLS(
             pre_treatment[yvar], sm.add_constant(pre_treatment["Years From Policy Change"])
         ).fit()
@@ -122,6 +123,7 @@ def plot_regression_with_CI(
 
         # Post-treatment regression
         post_treatment = subset[subset["Years From Policy Change"] >= 0]
+        post_treatment = post_treatment.sort_values(by='Years From Policy Change')
         post_model = sm.OLS(
             post_treatment[yvar], sm.add_constant(post_treatment["Years From Policy Change"])
         ).fit()
@@ -179,7 +181,7 @@ plot_regression_with_CI(
     xlabel="Years From Policy Change",
     ylabel="Unintentional Overdose Deaths per 1 Million",
     fig_name="did_mort_fl",
-    caption="Note: This graph compares trends in unintentional overdose deaths per 1 million people in Florida and its control states (Georgia, Alabama, Mississippi, North Carolina, and South Carolina) before and after the 2010 opioid policy implementation. The blue line represents Florida, which shows a significant decline in mortality rates post-policy. The orange line represents the control states, which demonstrate a steady or increasing trend in mortality rates. The vertical dashed line marks the policy implementation year, and shaded regions represent 95% confidence intervals.",
+    caption="FIGURE C: This graph compares trends in unintentional overdose deaths per 1 million people in Florida and its control states (Georgia, Alabama, Mississippi, North Carolina, and South Carolina) before and after the 2010 opioid policy implementation. The blue line represents Florida, which shows a significant decline in mortality rates post-policy. The orange line represents the control states, which demonstrate a steady or increasing trend in mortality rates. The vertical dashed line marks the policy implementation year, and shaded regions represent 95% confidence intervals.",
     xlim = (-3,5)
 )
 
@@ -193,6 +195,6 @@ plot_regression_with_CI(
     xlabel="Years From Policy Change",
     ylabel="Unintentional Overdose Deaths per 1 Million",
     fig_name="did_mort_wa",
-    caption="Note: This graph compares trends in unintentional overdose deaths per 1 million people in Washington and its control states (Oregon, Colorado, Montana, Idaho, and Pennsylvania) before and after the 2012 opioid policy implementation. The blue line represents Washington, which shows a modest increase in mortality rates post-policy, while the orange line representing control states shows a sharper increase. The vertical dashed line marks the policy implementation year, and shaded regions represent 95% confidence intervals.",
+    caption="FIGURE G: This graph compares trends in unintentional overdose deaths per 1 million people in Washington and its control states (Oregon, Colorado, Montana, Idaho, and Pennsylvania) before and after the 2012 opioid policy implementation. The blue line represents Washington, which shows a modest increase in mortality rates post-policy, while the orange line representing control states shows a sharper increase. The vertical dashed line marks the policy implementation year, and shaded regions represent 95% confidence intervals.",
     xlim = (-5,3)
 )
