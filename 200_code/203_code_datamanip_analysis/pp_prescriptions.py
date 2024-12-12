@@ -84,7 +84,7 @@ plt.tight_layout()
 plt.figtext(
     0,
     -0.1,
-    "Note: This graph illustrates trends in opioid shipments in Florida, measured in morphine milligram equivalents per capita, relative to the 2010 policy implementation. The pre-policy period (blue line) shows a steady increase in opioid volume, while the post-policy period (orange line) demonstrates a significant decline. The vertical dotted line represents the year of policy implementation. Shaded regions depict 95% confidence intervals.",
+    "FIGURE B: This graph illustrates trends in opioid shipments in Florida, measured in morphine milligram equivalents per capita, relative to the 2010 policy implementation. The pre-policy period (blue line) shows a steady increase in opioid volume, while the post-policy period (orange line) demonstrates a significant decline. The vertical dotted line represents the year of policy implementation. Shaded regions depict 95% confidence intervals.",
     fontsize=10,
     ha="left",
     wrap=True,
@@ -149,7 +149,7 @@ plt.tight_layout()
 plt.figtext(
     0,
     -0.1,
-    "Note: This graph illustrates trends in opioid shipments in Washington, measured in morphine milligram equivalents per capita, relative to the 2012 policy implementation. The pre-policy period (blue line) shows a gradual increase in opioid volume, while the post-policy period (orange line) indicates a decline. The vertical dotted line represents the year of policy implementation. Shaded regions depict 95% confidence intervals.",
+    "FIGURE F: This graph illustrates trends in opioid shipments in Washington, measured in morphine milligram equivalents per capita, relative to the 2012 policy implementation. The pre-policy period (blue line) shows a gradual increase in opioid volume, while the post-policy period (orange line) indicates a decline. The vertical dotted line represents the year of policy implementation. Shaded regions depict 95% confidence intervals.",
     fontsize=10,
     ha="left",
     wrap=True,

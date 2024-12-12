@@ -28,7 +28,7 @@ df_FL["Group"] = np.where(
 df_FL["Period"] = np.where(df_FL["year"] < 2010, 0, 1)
 
 #Add years from policy change column
-df_FL["Years_From_Change"] = 2010 - df_FL['year']
+df_FL["Years_From_Change"] = df_FL['year'] - 2010
 
 controls_WA = ["OR", "CO", "MT", "ID", "PA"]
 
@@ -44,7 +44,7 @@ df_WA["Group"] = np.where(
 df_WA["Period"] = np.where(df_WA["year"] < 2012, 0, 1)
 
 #Add years from policy change column
-df_WA["Years_From_Change"] = 2012 - df_WA['year']
+df_WA["Years_From_Change"] = df_WA['year'] - 2012
 
 ## Function to plot regression with CI
 def plot_regression_with_CI(
@@ -71,7 +71,8 @@ def plot_regression_with_CI(
         subset = data[data[groupvar] == group]
 
         # Pre-treatment regression
-        pre_treatment = subset[subset['Period'] == 0]
+        pre_treatment = subset[subset['Years_From_Change'] < 0]
+        pre_treatment = pre_treatment.sort_values(by='Years_From_Change')
         pre_model = sm.OLS(
             pre_treatment[yvar], sm.add_constant(pre_treatment["Years_From_Change"])
         ).fit()
@@ -96,7 +97,8 @@ def plot_regression_with_CI(
         )
 
         # Post-treatment regression
-        post_treatment = subset[subset["Period"] == 1]
+        post_treatment = subset[subset["Years_From_Change"] >= 0]
+        post_treatment = post_treatment.sort_values(by=['Years_From_Change'])
         post_model = sm.OLS(
             post_treatment[yvar], sm.add_constant(post_treatment["Years_From_Change"])
         ).fit()
@@ -118,6 +120,7 @@ def plot_regression_with_CI(
             color=colors[group],
             alpha=0.2,
         )
+        
 
     plt.axvline(x=treatment_year, color="black", linestyle="--", label="Policy Year")
 
@@ -127,7 +130,7 @@ def plot_regression_with_CI(
     plt.legend(title="Group", fontsize=10)
     plt.grid(alpha=0.4)
     plt.tight_layout()
-    # Add caption below the graph
+    
     plt.figtext(
         0,
         -0.1,
@@ -150,7 +153,7 @@ plot_regression_with_CI(
     xlabel="Years From Policy Change",
     ylabel="Morphine Equivalents per Capita (mg)",
     fig_name='did_prescriptions_fl',
-    caption="Note: This graph compares trends in opioid shipments (measured in morphine milligram equivalents per capita) in Florida and its control states (Georgia, Alabama, Mississippi, North Carolina, and South Carolina) relative to the 2010 policy implementation. Florida (blue line) experienced a sharp decline in opioid shipments post-policy, while control states (orange line) showed only a slight decline. The vertical dashed line represents the year of policy implementation, and shaded regions represent 95% confidence intervals."
+    caption="FIGURE D: This graph compares trends in opioid shipments (measured in morphine milligram equivalents per capita) in Florida and its control states (Georgia, Alabama, Mississippi, North Carolina, and South Carolina) relative to the 2010 policy implementation. Florida (blue line) experienced a sharp decline in opioid shipments post-policy, while control states (orange line) showed only a slight decline. The vertical dashed line represents the year of policy implementation, and shaded regions represent 95% confidence intervals."
 )
 
 # Call the plotting function to plot WA
@@ -163,5 +166,5 @@ plot_regression_with_CI(
     xlabel="Years From Policy Change",
     ylabel="Morphine Equivalents per Capita (mg)",
     fig_name='did_prescriptions_wa',
-    caption="Note: This graph compares trends in opioid shipments (measured in morphine milligram equivalents per capita) in Washington and its control states (Oregon, Colorado, Idaho, Montana, and Pennsylvania) relative to the 2012 policy implementation. Washington (blue line) experienced a steeper post-policy decline compared to its control states (orange line), suggesting a potential impact of the policy. The vertical dashed line represents the year of policy implementation, and shaded regions represent 95% confidence intervals."
+    caption="FIGURE H: This graph compares trends in opioid shipments (measured in morphine milligram equivalents per capita) in Washington and its control states (Oregon, Colorado, Idaho, Montana, and Pennsylvania) relative to the 2012 policy implementation. Washington (blue line) experienced a steeper post-policy decline compared to its control states (orange line), suggesting a potential impact of the policy. The vertical dashed line represents the year of policy implementation, and shaded regions represent 95% confidence intervals."
 )
